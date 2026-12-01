@@ -44,4 +44,39 @@ public static class ReflectionUtil
         return typeof(T).Assembly.GetName().Name
             ?? throw new Exception($"Could not get the name of the assembly for {typeof(T).Name}");
     }
+
+    /// <summary>
+    /// Finds the length of the longest name from an enum
+    /// </summary>
+    /// <param name="enumType">The type of the enum to check</param>
+    /// <returns>The length of the longest enum name from the provided enum</returns>
+    /// <exception cref="Exception">If the type passed to this function is not an enum type</exception>
+    public static int GetEnumMaxNameLength(Type enumType)
+    {
+        if (!enumType.IsEnum)
+        {
+            throw new Exception($"Attempted to get the longest enum name of non enum type \"{enumType.Name}\"");
+        }
+
+        int maxLength = 0;
+        foreach (string name in Enum.GetNames(enumType))
+        {
+            if (name.Length > maxLength)
+            {
+                maxLength = name.Length;
+            }
+        }
+
+        return maxLength;
+    }
+
+    /// <summary>
+    /// Finds the length of the longest name from an enum
+    /// </summary>
+    /// <typeparam name="T">The type of the enum to check</typeparam>
+    /// <returns>The length of the longest enum name from the provided enum</returns>
+    public static int GetEnumMaxNameLength<T>() where T : Enum
+    {
+        return GetEnumMaxNameLength(typeof(T));
+    }
 }
