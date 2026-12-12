@@ -79,4 +79,14 @@ public static class ReflectionUtil
     {
         return GetEnumMaxNameLength(typeof(T));
     }
+
+    /// <summary>
+    /// Whether a type is an enum, nullable enums included (e.g. both <c>DayOfWeek</c> and <c>DayOfWeek?</c>)
+    /// </summary>
+    /// <param name="type">The type to check</param>
+    /// <returns>True if the type, or the type wrapped by <see cref="Nullable{T}"/>, is an enum</returns>
+    public static bool IsEnum(Type type)
+    {
+        return (Nullable.GetUnderlyingType(type) ?? type).IsEnum;
+    }
 }
